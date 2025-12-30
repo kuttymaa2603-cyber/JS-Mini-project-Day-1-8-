@@ -1,0 +1,2475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Online Food Ordering System</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    h2 { color: #d35400; }
+    .order-summary { border: 1px solid #ccc; padding: 15px; margin-top: 20px; }
+    button { margin: 5px; padding: 8px 12px; cursor: pointer; }
+  </style>
+</head>
+<body>
+    <h1>DAY 1</h1>
+    <h1>Mini Project 1</h1>
+
+  <h2>🍔 Online Food Ordering System</h2>
+
+  <div>
+    <label>Restaurant Name: </label>
+    <input type="text" id="restaurant" value="Swiggy Partner"><br><br>
+
+    <label>Order Number: </label>
+    <input type="number" id="orderNumber" value="101"><br><br>
+
+    <label>Add Food Item: </label>
+    <input type="text" id="foodItem">
+    <button onclick="addItem()">Add Item</button>
+    <button onclick="removeItem()">Remove Item</button><br><br>
+
+    <label>Total Price: </label>
+    <input type="number" id="price" value="0"><br><br>
+
+    <button onclick="updateStatus()">Mark as Delivered ✅</button>
+    <button onclick="displayOrder()">Show Order Summary 📋</button>
+  </div>
+
+  <div class="order-summary" id="summary"></div>
+
+  <script>
+    // Order object
+    let order = {
+      restaurantName: "Swiggy Partner",
+      orderNumber: 101,
+      items: [],
+      totalPrice: 0,
+      isDelivered: false
+    };
+
+    // Add item
+    function addItem() {
+      let item = document.getElementById("foodItem").value;
+      if(item) {
+        order.items.push(item);
+        document.getElementById("foodItem").value = "";
+        alert(item + " added!");
+      }
+    }
+
+    // Remove item
+    function removeItem() {
+      let item = document.getElementById("foodItem").value;
+      let index = order.items.indexOf(item);
+      if(index !== -1) {
+        order.items.splice(index, 1);
+        alert(item + " removed!");
+      } else {
+        alert("Item not found in order!");
+      }
+      document.getElementById("foodItem").value = "";
+    }
+
+    // Update delivery status
+    function updateStatus() {
+      order.isDelivered = true;
+      alert("Order marked as Delivered!");
+    }
+
+    // Display order summary
+    function displayOrder() {
+      order.restaurantName = document.getElementById("restaurant").value;
+      order.orderNumber = Number(document.getElementById("orderNumber").value);
+      order.totalPrice = Number(document.getElementById("price").value);
+
+      let summary = `
+        <h3>Order Summary</h3>
+        <p><strong>Restaurant:</strong> ${order.restaurantName}</p>
+        <p><strong>Order Number:</strong> ${order.orderNumber}</p>
+        <p><strong>Items:</strong> ${order.items.join(", ") || "No items added"}</p>
+        <p><strong>Total Price:</strong> ₹${order.totalPrice}</p>
+        <p><strong>Delivery Status:</strong> ${order.isDelivered ? "Delivered ✅" : "Pending ⏳"}</p>
+      `;
+      document.getElementById("summary").innerHTML = summary;
+    }
+  </script>
+
+  <h1>Mini Project 2</h1>
+   <h2>📝 Online Quiz System</h2>
+
+  <div id="quiz-container"></div>
+  <button onclick="submitQuiz()">Submit Quiz ✅</button>
+
+  <div class="result-box" id="result"></div>
+
+  <script>
+    // Quiz data: array of questions
+    let quiz = [
+      {
+        question: "What is the capital of India?",
+        options: ["Mumbai", "Delhi", "Chennai", "Kolkata"],
+        correctAnswer: "Delhi",
+        userAnswer: null
+      },
+      {
+        question: "Which language runs in a web browser?",
+        options: ["Java", "C", "Python", "JavaScript"],
+        correctAnswer: "JavaScript",
+        userAnswer: null
+      },
+      {
+        question: "Who is known as the Father of Computers?",
+        options: ["Charles Babbage", "Alan Turing", "Bill Gates", "Steve Jobs"],
+        correctAnswer: "Charles Babbage",
+        userAnswer: null
+      }
+    ];
+
+    // Display quiz questions dynamically
+    function loadQuiz() {
+         let quizContainer = document.getElementById("quiz-container");
+      quizContainer.innerHTML = "";
+      quiz.forEach((q, index) => {
+        let questionHTML = `
+          <div class="quiz-box">
+            <p><strong>Q${index + 1}:</strong> ${q.question}</p>
+            ${q.options.map(opt => `
+              <label>
+                <input type="radio" name="q${index}" value="${opt}" 
+                onclick="recordAnswer(${index}, '${opt}')"> ${opt}
+              </label><br>
+            `).join("")}
+          </div>
+        `;
+        quizContainer.innerHTML += questionHTML;
+      });
+    }
+
+    // Record user answer
+    function recordAnswer(qIndex, answer) {
+      quiz[qIndex].userAnswer = answer;
+    }
+
+    // Validate answers and display results
+    function submitQuiz() {
+      let score = 0;
+      let resultHTML = "<h3>Quiz Results</h3>";
+      quiz.forEach((q, index) => {
+        let isCorrect = q.userAnswer === q.correctAnswer;
+        if(isCorrect) score++;
+        resultHTML += `
+          <p><strong>Q${index + 1}:</strong> ${q.question}</p>
+          <p>Options: ${q.options.join(", ")}</p>
+           <p>Your Answer: ${q.userAnswer || "Not Answered"}</p>
+          <p>Correct Answer: ${q.correctAnswer}</p>
+          <p>Status: ${isCorrect ? "✅ Correct" : "❌ Wrong"}</p>
+          <hr>
+        `;
+      });
+      resultHTML += `<h4>Total Score: ${score} / ${quiz.length}</h4>`;
+      document.getElementById("result").innerHTML = resultHTML;
+    }
+
+    // Load quiz on page start
+    loadQuiz();
+  </script>
+  <h1>Mini Project 3</h1>
+   <h2>🛒 E-Commerce Shopping Cart</h2>
+
+  <!-- Product List -->
+  <div id="products">
+    <div class="product">
+      <h3>Product 1: T-Shirt</h3>
+      <p>Price: ₹500</p>
+      <button onclick="addToCart('T-Shirt', 500)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <h3>Product 2: Jeans</h3>
+      <p>Price: ₹1200</p>
+      <button onclick="addToCart('Jeans', 1200)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <h3>Product 3: Sneakers</h3>
+      <p>Price: ₹2500</p>
+      <button onclick="addToCart('Sneakers', 2500)">Add to Cart</button>
+    </div>
+  </div>
+
+  <!-- Shopping Cart -->
+   <div class="cart">
+    <h3>Your Cart</h3>
+    <div id="cart-items"></div>
+    <p><strong>Total Price: ₹<span id="total">0</span></strong></p>
+    <button onclick="checkout()">Checkout ✅</button>
+  </div>
+
+  <script>
+    // Cart array
+    let cart = [];
+
+    // Add product to cart
+    function addToCart(name, price) {
+      cart.push({ name, price });
+      displayCart();
+    }
+
+    // Remove product from cart
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      displayCart();
+    }
+
+    // Display cart items
+    function displayCart() {
+      let cartItemsDiv = document.getElementById("cart-items");
+      cartItemsDiv.innerHTML = "";
+      let total = 0;
+
+      cart.forEach((item, index) => {
+        total += item.price;
+        cartItemsDiv.innerHTML += `
+          <div class="cart-item">
+            ${item.name} - ₹${item.price}
+            <button onclick="removeFromCart(${index})">Remove ❌</button>
+          </div>
+           `;
+      });
+
+      document.getElementById("total").innerText = total;
+    }
+
+    // Checkout
+    function checkout() {
+      if(cart.length === 0) {
+        alert("Your cart is empty!");
+      } else {
+        alert("Order placed successfully! 🎉 Total: ₹" + document.getElementById("total").innerText);
+        cart = [];
+        displayCart();
+      }
+    }
+  </script>
+  <h1>Mini Project 4</h1>
+   <h2>🍕 Online Food Ordering System</h2>
+
+  <label>Restaurant Name: </label>
+  <input type="text" id="restaurant" value="Domino's"><br><br>
+
+  <label>Order Number: </label>
+  <input type="number" id="orderNumber" value="1001"><br><br>
+
+  <label>Food Item: </label>
+  <input type="text" id="foodItem">
+  <button onclick="addItem()">Add Item</button>
+  <button onclick="removeItem()">Remove Item</button><br><br>
+
+  <label>Total Price: </label>
+  <input type="number" id="price" value="0"><br><br>
+
+  <button onclick="updateStatus()">Mark as Delivered ✅</button>
+  <button onclick="displayOrder()">Show Order Summary 📋</button>
+
+  <script>
+     // Order object
+    let order = {
+      restaurantName: "Domino's",
+      orderNumber: 1001,
+      items: [],
+      totalPrice: 0,
+      isDelivered: false
+    };
+
+    // Add item
+    function addItem() {
+      let item = document.getElementById("foodItem").value;
+      if(item) {
+        order.items.push(item);
+        console.log(item + " added to order.");
+        document.getElementById("foodItem").value = "";
+      }
+    }
+
+    // Remove item
+    function removeItem() {
+      let item = document.getElementById("foodItem").value;
+      let index = order.items.indexOf(item);
+      if(index !== -1) {
+        order.items.splice(index, 1);
+        console.log(item + " removed from order.");
+      } else {
+        console.log("Item not found in order.");
+      }
+      document.getElementById("foodItem").value = "";
+    }
+
+    // Update delivery status
+    function updateStatus() {
+      order.isDelivered = true;
+      console.log("Order marked as Delivered!");
+    }
+
+    // Display order summary in console
+     function displayOrder() {
+      order.restaurantName = document.getElementById("restaurant").value;
+      order.orderNumber = Number(document.getElementById("orderNumber").value);
+      order.totalPrice = Number(document.getElementById("price").value);
+
+      console.log("===== ORDER SUMMARY =====");
+      console.log("Restaurant: " + order.restaurantName);
+      console.log("Order Number: " + order.orderNumber);
+      console.log("Items: " + (order.items.length ? order.items.join(", ") : "No items added"));
+      console.log("Total Price: ₹" + order.totalPrice);
+      console.log("Delivery Status: " + (order.isDelivered ? "Delivered ✅" : "Pending ⏳"));
+      console.log("=========================");
+    }
+  </script>
+  <h1>Mini Project 5</h1>
+   <h2>📘 Student Grade Calculator</h2>
+
+  <label>Student Name: </label>
+  <input type="text" id="studentName" placeholder="Enter name"><br><br>
+
+  <label>Marks (3–5 subjects, comma separated): </label>
+  <input type="text" id="marks" placeholder="e.g. 85,90,78"><br><br>
+
+  <button onclick="calculateGrade()">Calculate Grade ✅</button>
+
+  <script>
+    function calculateGrade() {
+      // Input
+      let name = document.getElementById("studentName").value;
+      let marksInput = document.getElementById("marks").value;
+
+      // Convert marks string to array of numbers
+      let marksArray = marksInput.split(",").map(m => Number(m.trim()));
+
+      // Process: Calculate total and average
+      let total = marksArray.reduce((sum, val) => sum + val, 0);
+      let average = total / marksArray.length;
+
+      // Logic: Determine grade
+      let grade;
+      if (average >= 90) grade = "A";
+      else if (average >= 80) grade = "B";
+      else if (average >= 70) grade = "C";
+      else if (average >= 60) grade = "D";
+      else grade = "F";
+
+      // Display: Structured report in console
+      console.log("===== STUDENT GRADE REPORT =====");
+      console.log("Name: " + name);
+      console.log("Marks: " + marksArray.join(", "));
+      console.log("Total: " + total);
+      console.log("Average: " + average.toFixed(2));
+      console.log("Grade: " + grade);
+      console.log("================================");
+    }
+  </script>
+  <h1>Mini Project 6</h1>
+   <h2>💰 Simple Interest Calculator</h2>
+  <button onclick="calculateSI()">Calculate Interest</button>
+
+  <script>
+    function calculateSI() {
+      // 1. Input using prompt()
+      let principal = parseFloat(prompt("Enter Principal Amount (P):"));
+      let rate = parseFloat(prompt("Enter Rate of Interest (R in %):"));
+      let time = parseFloat(prompt("Enter Time (T in years):"));
+
+      // 2. Formula: SI = (P × R × T) / 100
+      let simpleInterest = (principal * rate * time) / 100;
+
+      // 3. Total amount payable
+      let totalAmount = principal + simpleInterest;
+
+      // 4. Output using alert()
+      alert(
+        "===== SIMPLE INTEREST REPORT =====\n" +
+        "Principal Amount: ₹" + principal + "\n" +
+        "Rate of Interest: " + rate + "%\n" +
+        "Time: " + time + " years\n" +
+        "----------------------------------\n" +
+        "Simple Interest: ₹" + simpleInterest.toFixed(2) + "\n" +
+        "Total Amount Payable: ₹" + totalAmount.toFixed(2) + "\n" +
+        "=================================="
+      );
+    }
+  </script>
+  <br><hr><br>
+  <h1>DAY 2</h1>
+  <h1>Mini Project 1</h1>
+   <h2>🗳️ Voting Eligibility System</h2>
+
+  <label>Enter Country: </label>
+  <input type="text" id="citizen" placeholder="e.g. India"><br><br>
+
+  <label>Enter Age: </label>
+  <input type="number" id="age" placeholder="e.g. 20"><br><br>
+
+  <button onclick="checkEligibility()">Check Eligibility ✅</button>
+
+  <script>
+    function checkEligibility() {
+      // 1. Store user input in variables
+      let citizen = document.getElementById("citizen").value;
+      let age = Number(document.getElementById("age").value);
+
+      // 2. Check conditions
+      if (age >= 18 && citizen === "India") {
+        console.log("Eligible to Vote");
+      } else {
+        console.log("Not Eligible to Vote");
+      }
+    }
+  </script>
+  <h1>Mini Project 2</h1>
+   <h2>🌡️ Temperature Converter (Celsius ➝ Fahrenheit)</h2>
+
+  <label>Enter Temperature in Celsius: </label>
+  <input type="number" id="celsius" placeholder="e.g. 25"><br><br>
+
+  <button onclick="convertTemperature()">Convert ✅</button>
+
+  <script>
+    function convertTemperature() {
+      // 1. Store the temperature in Celsius
+      let celsius = Number(document.getElementById("celsius").value);
+
+      // 2. Conversion formula
+      let fahrenheit = (celsius * 9/5) + 32;
+
+      // 3. Display result in console
+      console.log("Temperature in Celsius: " + celsius + "°C");
+      console.log("Converted Temperature in Fahrenheit: " + fahrenheit.toFixed(2) + "°F");
+    }
+  </script>
+  <h1>Mini Project 3</h1>
+   <h2>🛍️ Discount Calculator (E-Commerce)</h2>
+
+  <label>Original Price (₹): </label>
+  <input type="number" id="price" placeholder="Enter price"><br><br>
+
+  <label>Discount Percentage (%): </label>
+  <input type="number" id="discount" placeholder="Enter discount"><br><br>
+
+  <button onclick="calculateDiscount()">Calculate Final Price ✅</button>
+
+  <script>
+    function calculateDiscount() {
+      // 1. Input
+      let price = Number(document.getElementById("price").value);
+      let discount = Number(document.getElementById("discount").value);
+
+      // 2. Process: Calculate discount amount
+      let discountAmount = (price * discount) / 100;
+
+      // 3. Final price
+      let finalPrice = price - discountAmount;
+
+      // 4. Display result in console
+      console.log("===== DISCOUNT REPORT =====");
+      console.log("Original Price: ₹" + price);
+      console.log("Discount: " + discount + "%");
+      console.log("Discount Amount: ₹" + discountAmount.toFixed(2));
+      console.log("Final Price After Discount: ₹" + finalPrice.toFixed(2));
+      console.log("===========================");
+    }
+  </script>
+  <h1>Mini Project 4</h1>
+   <h2>🔐 Age Verification System (Signup Page)</h2>
+
+  <label>Enter Your Age: </label>
+  <input type="number" id="userAge" placeholder="e.g. 18"><br><br>
+
+  <button onclick="verifyAge()">Verify Age ✅</button>
+
+  <script>
+    function verifyAge() {
+      // 1. Store user's age in a variable
+      let userAge = Number(document.getElementById("userAge").value);
+
+      // 2. Check if user is 18 or older
+      if (userAge >= 18) {
+        console.log("Access Granted");
+      } else {
+        console.log("Access Denied");
+      }
+    }
+  </script>
+  <h1>Mini Project 5</h1>
+   <h2>🍽️ Bill Splitter with Tip Calculator</h2>
+
+  <label>Total Bill (₹): </label>
+  <input type="number" id="bill" placeholder="Enter total bill"><br><br>
+
+  <label>Number of People: </label>
+  <input type="number" id="people" placeholder="Enter number of people"><br><br>
+
+  <label>Tip Percentage (%): </label>
+  <input type="number" id="tip" placeholder="Enter tip percentage"><br><br>
+
+  <button onclick="calculateBill()">Calculate ✅</button>
+
+  <script>
+    function calculateBill() {
+      // 1. Input
+      let bill = Number(document.getElementById("bill").value);
+      let people = Number(document.getElementById("people").value);
+      let tipPercent = Number(document.getElementById("tip").value);
+
+      // 2. Process: Calculate tip amount
+      let tipAmount = (bill * tipPercent) / 100;
+
+      // 3. Total bill with tip
+      let totalWithTip = bill + tipAmount;
+
+      // 4. Each person’s share
+      let share = totalWithTip / people;
+
+      // 5. Output in console
+      console.log("===== BILL SPLITTER REPORT =====");
+      console.log("Total Bill: ₹" + bill);
+       console.log("Tip Percentage: " + tipPercent + "%");
+      console.log("Tip Amount: ₹" + tipAmount.toFixed(2));
+      console.log("Total Bill (with Tip): ₹" + totalWithTip.toFixed(2));
+      console.log("Number of People: " + people);
+      console.log("Each Person’s Share: ₹" + share.toFixed(2));
+      console.log("================================");
+    }
+  </script>
+  <h1>Mini Project 6</h1>
+   <h2>⚖️ BMI Calculator</h2>
+
+  <label>Enter Weight (kg): </label>
+  <input type="number" id="weight" placeholder="e.g. 60"><br><br>
+
+  <label>Enter Height (meters): </label>
+  <input type="number" step="0.01" id="height" placeholder="e.g. 1.70"><br><br>
+
+  <button onclick="calculateBMI()">Calculate BMI ✅</button>
+
+  <script>
+    function calculateBMI() {
+      // 1. Input
+      let weight = Number(document.getElementById("weight").value);
+      let height = Number(document.getElementById("height").value);
+
+      // 2. Formula: BMI = weight / (height * height)
+      let bmi = weight / (height * height);
+
+      // 3. Categorize BMI
+      let category;
+      if (bmi < 18.5) {
+        category = "Underweight";
+      } else if (bmi >= 18.5 && bmi <= 24.9) {
+        category = "Normal";
+      } else if (bmi >= 25 && bmi <= 29.9) {
+        category = "Overweight";
+      } else {
+        category = "Obese";
+      }
+
+      // 4. Output in console
+      console.log("===== BMI REPORT =====");
+      console.log("Weight: " + weight + " kg");
+      console.log("Height: " + height + " m");
+      console.log("BMI Value: " + bmi.toFixed(2));
+      console.log("Category: " + category);
+      console.log("======================");
+    }
+ </script>
+ <br><hr><br>
+ <h1>DAY 3</h1>
+ <h1>Mini Project 1</h1>
+  <h2>🔑 Simple Login System</h2>
+  <button onclick="login()">Login</button>
+
+  <script>
+    function login() {
+      // 1. Stored username and password
+      let storedUsername = "admin";
+      let storedPassword = "12345";
+
+      // 2. User enters username and password via prompt
+      let username = prompt("Enter Username:");
+      let password = prompt("Enter Password:");
+
+      // 3. Check conditions
+      if (username === storedUsername && password === storedPassword) {
+        console.log("Login Successful ✅");
+      } else {
+        console.log("Invalid Credentials ❌");
+      }
+    }
+  </script>
+  <h1>Mini Project 2</h1>
+   <h2>🚦 Traffic Light System</h2>
+  <button onclick="checkTrafficLight()">Enter Traffic Light Color</button>
+
+  <script>
+    function checkTrafficLight() {
+      // 1. User enters traffic light color via prompt
+      let color = prompt("Enter traffic light color (red, yellow, green):");
+
+      // Convert input to lowercase for consistency
+      color = color.toLowerCase();
+
+      // 2. Conditions to check
+      if (color === "red") {
+        console.log("Stop!");
+      } else if (color === "yellow") {
+        console.log("Slow down!");
+      } else if (color === "green") {
+        console.log("Go!");
+      } else {
+        console.log("Invalid color!");
+      }
+    }
+  </script>
+  <h1>Mini Project 3</h1>
+   <h2>🎲 Number Guessing Game</h2>
+  <button onclick="playGame()">Start Game</button>
+
+  <script>
+    function playGame() {
+      // 1. Generate a random number between 1 and 10
+      let secretNumber = Math.floor(Math.random() * 10) + 1;
+      let guess;
+      let attempts = 0;
+
+      // 2. Loop until user guesses correctly
+      while (true) {
+        guess = prompt("Guess a number between 1 and 10:");
+        attempts++;
+
+        // Convert guess to number
+        guess = Number(guess);
+
+        if (guess === secretNumber) {
+          console.log("🎉 Correct! The number was " + secretNumber);
+          console.log("You guessed it in " + attempts + " attempts.");
+          break;
+        } else if (guess < secretNumber) {
+          console.log("Too low! Try again.");
+        } else if (guess > secretNumber) {
+          console.log("Too high! Try again.");
+        } else {
+          console.log("Invalid input! Please enter a number.");
+        }
+      }
+    }
+</script>
+<h1>Mini Project 4</h1>
+ <h2>🎯 Age Eligibility Checker</h2>
+  <button onclick="checkEligibility()">Check Eligibility</button>
+
+  <script>
+    function checkEligibility() {
+      // 1. Input: User enters age via prompt
+      let age = Number(prompt("Enter your age:"));
+
+      // 2. Conditions to check
+      if (age >= 25) {
+        console.log("Eligible to vote.");
+        console.log("Can drink alcohol.");
+        console.log("Can rent a car.");
+      } else if (age >= 21) {
+        console.log("Eligible to vote.");
+        console.log("Can drink alcohol.");
+      } else if (age >= 18) {
+        console.log("Eligible to vote.");
+      } else {
+        console.log("You are not eligible for these activities.");
+      }
+    }
+  </script>
+  <h1>Mini Project 5</h1>
+   <h2>📊 Grading System with Remarks</h2>
+  <button onclick="calculateGrade()">Enter Marks</button>
+
+  <script>
+    function calculateGrade() {
+      // 1. Ask user to input marks
+      let marks = Number(prompt("Enter your marks (0–100):"));
+      
+      // 2. Variables for grade and remark
+      let grade, remark;
+
+      // 3. Conditions to check grade and remark
+      if (marks >= 90 && marks <= 100) {
+        grade = "A+";
+        remark = "Excellent";
+      } else if (marks >= 80 && marks <= 89) {
+        grade = "A";
+        remark = "Good";
+      } else if (marks >= 70 && marks <= 79) {
+        grade = "B";
+        remark = "Average";
+      } else if (marks >= 60 && marks <= 69) {
+        grade = "C";
+        remark = "Poor";
+      } else if (marks < 60 && marks >= 0) {
+        grade = "F";
+        remark = "Fail";
+      } else {
+        console.log("Invalid input! Please enter marks between 0–100.");
+        return;
+      }
+
+      // 4. Output in console
+      console.log("===== GRADE REPORT =====");
+      console.log("Marks: " + marks);
+      console.log("Grade: " + grade);
+      console.log("Remark: " + remark);
+      console.log("========================");
+    }
+  </script>
+  <h1>Mini Project 6</h1>
+   <h2>✊✋✌️ Rock-Paper-Scissors Game</h2>
+  <button onclick="playGame()">Play Game</button>
+
+  <script>
+    function playGame() {
+      // 1. Ask player to choose
+      let playerChoice = prompt("Choose: rock, paper, or scissors").toLowerCase();
+
+      // 2. Randomly generate computer choice
+      let choices = ["rock", "paper", "scissors"];
+      let computerChoice = choices[Math.floor(Math.random() * choices.length)];
+
+      console.log("Player choice: " + playerChoice);
+      console.log("Computer choice: " + computerChoice);
+
+      // 3. Determine winner
+      if (playerChoice === computerChoice) {
+        console.log("It's a tie!");
+      } else if (
+        (playerChoice === "rock" && computerChoice === "scissors") ||
+        (playerChoice === "paper" && computerChoice === "rock") ||
+        (playerChoice === "scissors" && computerChoice === "paper")
+      ) {
+        console.log("You win! 🎉");
+      } else if (choices.includes(playerChoice)) {
+        console.log("Computer wins! 🤖");
+      } else {
+        console.log("Invalid choice! Please enter rock, paper, or scissors.");
+      }
+    }
+  </script>
+  <br><hr><br>
+  <h1>DAY 4</h1>
+  <h1>Mini Project 1</h1>
+   <h2>✖️ Multiplication Table Generator</h2>
+  <button onclick="generateTable()">Generate Table</button>
+
+  <script>
+    function generateTable() {
+      // 1. User Input: Prompt the user to enter a number
+      let num = Number(prompt("Enter a number to generate its multiplication table:"));
+
+      // 2. Loop Execution: Iterate from 1 to 10
+      console.log("===== Multiplication Table for " + num + " =====");
+      for (let i = 1; i <= 10; i++) {
+        // 3. Multiplication Calculation
+        let result = num * i;
+
+        // 4. Output Display: Print formatted result
+        console.log(num + " x " + i + " = " + result);
+      }
+      console.log("===============================================");
+    }
+  </script>
+  <h1>Mini Project 2</h1>
+   <h2>🔢 Sum of Digits of a Number</h2>
+  <button onclick="sumOfDigits()">Find Sum of Digits</button>
+
+  <script>
+    function sumOfDigits() {
+      // 1. User Input: Prompt the user to enter a positive number
+      let num = Number(prompt("Enter a positive number:"));
+
+      // Validate input
+      if (isNaN(num) || num <= 0) {
+        console.log("Invalid input! Please enter a positive number.");
+        return;
+      }
+
+      let sum = 0;
+
+      // 2 & 3. Digit Extraction and Summation Process using while loop
+      while (num > 0) {
+        let digit = num % 10;   // extract last digit
+        sum += digit;           // add digit to sum
+        num = Math.floor(num / 10); // remove last digit
+      }
+
+      // 4. Output Display: Print the sum of digits
+      console.log("Sum of digits = " + sum);
+    }
+  </script>
+  <h1>Mini Project 3</h1>
+   <h2>🔢 Multiples of a Number Finder</h2>
+  <button onclick="findMultiples()">Find Multiples</button>
+
+  <script>
+    function findMultiples() {
+      // 1. Prompt the user for a number
+      let num = Number(prompt("Enter a number:"));
+
+      // Validate input
+      if (isNaN(num) || num <= 0) {
+        console.log("Invalid input! Please enter a positive number.");
+        return;
+      }
+
+      console.log("===== Multiples of " + num + " between 1 and 100 =====");
+
+      // 2. Use a loop to print multiples up to 100
+      for (let i = 1; i <= 100; i++) {
+        if (i % num === 0) {
+          console.log(i);
+        }
+      }
+
+      console.log("===============================================");
+    }
+  </script>
+  <h1>Mini Project 4</h1>
+  <h2>⭐ Pattern Generator</h2>
+  <button onclick="generatePattern()">Generate Pattern</button>
+
+  <pre id="output"></pre> <!-- To display the pattern nicely -->
+
+  <script>
+    function generatePattern() {
+      // Ask user for number of rows
+      let rows = Number(prompt("Enter number of rows for the pattern:"));
+
+      // Validate input
+      if (isNaN(rows) || rows <= 0) {
+        document.getElementById("output").textContent = "Invalid input! Please enter a positive number.";
+        return;
+      }
+
+      let pattern = "";
+
+      // Loop to generate triangle/star pattern
+      for (let i = 1; i <= rows; i++) {
+        for (let j = 1; j <= i; j++) {
+          pattern += "* ";
+        }
+        pattern += "\n"; // Move to next line
+      }
+
+      // Display the pattern on the webpage
+      document.getElementById("output").textContent = pattern;
+    }
+  </script>
+  <h1>Mini Project 5</h1>
+   <h2>🏧 ATM Cash Withdrawal System</h2>
+  <button onclick="withdrawCash()">Withdraw Cash</button>
+
+  <script>
+    function withdrawCash() {
+      // 1. Assume user account balance
+      let balance = 10000; // Example balance in ₹
+
+      // 2. Prompt user for withdrawal amount
+      let amount = Number(prompt("Enter withdrawal amount:"));
+
+      // 3. Conditions to check
+      if (isNaN(amount) || amount <= 0) {
+        console.log("Invalid amount! Please enter a positive number.");
+        return;
+      }
+
+      if (amount > balance) {
+        console.log("Insufficient balance! Your current balance is ₹" + balance);
+      } else {
+        balance -= amount;
+        console.log("Transaction Successful ✅");
+        console.log("Amount Withdrawn: ₹" + amount);
+        console.log("Remaining Balance: ₹" + balance);
+      }
+    }
+  </script>
+  <h1>Mini Project 6</h1>
+   <h2>🛒 Shopping Cart System</h2>
+  <button onclick="startShopping()">Start Shopping</button>
+
+  <script>
+    function startShopping() {
+      let cart = []; // Array to store items
+      let total = 0;
+
+      while (true) {
+        // Ask user for action
+        let action = prompt(
+          "Choose an action:\n1. Add item\n2. View cart\n3. Remove item\nType 'exit' to stop shopping."
+        );
+
+        if (action === null || action.toLowerCase() === "exit") {
+          console.log("Thank you for shopping! Final total: ₹" + total.toFixed(2));
+          break;
+        }
+
+        if (action === "1") {
+          // Add item
+          let name = prompt("Enter item name:");
+          let price = Number(prompt("Enter item price:"));
+          if (!isNaN(price) && price > 0) {
+            cart.push({ name: name, price: price });
+            total += price;
+               console.log(name + " added to cart for ₹" + price.toFixed(2));
+          } else {
+            console.log("Invalid price!");
+          }
+        } else if (action === "2") {
+          // View cart
+          console.log("===== CART ITEMS =====");
+          if (cart.length === 0) {
+            console.log("Cart is empty.");
+          } else {
+            cart.forEach((item, index) => {
+              console.log(index + 1 + ". " + item.name + " - ₹" + item.price.toFixed(2));
+            });
+            console.log("Total: ₹" + total.toFixed(2));
+          }
+          console.log("======================");
+        } else if (action === "3") {
+          // Remove item
+          if (cart.length === 0) {
+            console.log("Cart is empty. Nothing to remove.");
+          } else {
+            let removeIndex = Number(prompt("Enter item number to remove (1-" + cart.length + "):"));
+            if (removeIndex >= 1 && removeIndex <= cart.length) {
+              let removedItem = cart.splice(removeIndex - 1, 1)[0];
+              total -= removedItem.price;
+              console.log(removedItem.name + " removed from cart.");
+            } else {
+              console.log("Invalid item number!");
+            }
+          }
+        } else {
+          console.log("Invalid action! Please choose 1, 2, 3, or 'exit'.");
+        }
+      }
+    }
+ </script>
+ <br><hr><br>
+ <h1>DAY 5</h1>
+ <h1>Mini Project 1</h1>
+ <h2>📘 Student Grade Calculator</h2>
+  <button onclick="calculateGrade()">Calculate Grade</button>
+
+  <script>
+    function calculateGrade() {
+      // 1. User Input: Marks for different subjects
+      let subjects = Number(prompt("Enter number of subjects:"));
+      let total = 0;
+
+      for (let i = 1; i <= subjects; i++) {
+        let marks = Number(prompt("Enter marks for subject " + i + " (0–100):"));
+        if (isNaN(marks) || marks < 0 || marks > 100) {
+          console.log("Invalid input! Marks should be between 0 and 100.");
+          return;
+        }
+        total += marks;
+      }
+
+      // 2. Total & Average Calculation
+      let average = total / subjects;
+
+      // 3. Grade Assignment
+      let grade;
+      if (average >= 90) {
+        grade = "A";
+      } else if (average >= 75) {
+        grade = "B";
+      } else if (average >= 50) {
+        grade = "C";
+      } else {
+        grade = "F";
+      }
+
+      // 4. Display Result in console
+      console.log("===== STUDENT GRADE REPORT =====");
+      console.log("Total Marks: " + total);
+      console.log("Average Marks: " + average.toFixed(2));
+      console.log("Grade: " + grade);
+      console.log("================================");
+    }
+  </script>
+  <h1>Mini Project 2</h1>
+   <h2>🛒 Grocery Shopping List</h2>
+  <button onclick="startShopping()">Start Shopping</button>
+
+  <script>
+    function startShopping() {
+      let groceryList = []; // Array to store items
+
+      while (true) {
+        // Ask user for action
+        let action = prompt(
+          "Choose an action:\n1. Add item\n2. View list\n3. Remove item\nType 'exit' to stop."
+        );
+
+        if (action === null || action.toLowerCase() === "exit") {
+          console.log("Thank you! Final Grocery List:");
+          if (groceryList.length === 0) {
+            console.log("List is empty.");
+          } else {
+            groceryList.forEach((item, index) => {
+              console.log(index + 1 + ". " + item);
+            });
+          }
+          break;
+        }
+
+        if (action === "1") {
+          // Add item
+          let item = prompt("Enter item name to add:");
+          if (item) {
+            groceryList.push(item);
+            console.log(item + " added to the list."
+             } else {
+            console.log("Invalid item!");
+          }
+        } else if (action === "2") {
+          // View list
+          console.log("===== GROCERY LIST =====");
+          if (groceryList.length === 0) {
+            console.log("List is empty.");
+          } else {
+            groceryList.forEach((item, index) => {
+              console.log(index + 1 + ". " + item);
+            });
+          }
+          console.log("========================");
+        } else if (action === "3") {
+          // Remove item
+          if (groceryList.length === 0) {
+            console.log("List is empty. Nothing to remove.");
+          } else {
+            let removeItem = prompt("Enter item name to remove:");
+            let index = groceryList.indexOf(removeItem);
+            if (index !== -1) {
+                 groceryList.splice(index, 1);
+              console.log(removeItem + " removed from the list.");
+            } else {
+              console.log("Item not found in the list!");
+            }
+          }
+        } else {
+          console.log("Invalid action! Please choose 1, 2, 3, or 'exit'.");
+        }
+      }
+    }
+  </script>
+  <h1> Mini Project 3</h1>
+   <h2>💰 Tip Calculator</h2>
+  <button onclick="runCalculator()">Calculate Bill with Tip</button>
+
+  <script>
+    // Function to calculate tip amount
+    function calculateTip(bill, tipPercent) {
+      return (bill * tipPercent) / 100;
+    }
+
+    // Function to calculate total bill including tip
+    function calculateTotal(bill, tip) {
+      return bill + tip;
+    }
+
+    function runCalculator() {
+      // 1. Input: bill amount and tip percentage
+      let bill = Number(prompt("Enter bill amount:"));
+      let tipPercent = Number(prompt("Enter tip percentage:"));
+
+      if (isNaN(bill) || bill <= 0 || isNaN(tipPercent) || tipPercent < 0) {
+        console.log("Invalid input! Please enter valid numbers.");
+        return;
+      }
+
+      // 2. Calculate tip and total using functions
+      let tipAmount = calculateTip(bill, tipPercent);
+      let totalAmount = calculateTotal(bill, tipAmount);
+
+      // 3. Output: Display results in console
+      console.log("===== TIP CALCULATOR REPORT =====");
+      console.log("Bill Amount: ₹" + bill.toFixed(2));
+      console.log("Tip Percentage: " + tipPercent + "%");
+      console.log("Tip Amount: ₹" + tipAmount.toFixed(2));
+      console.log("Total Amount (with Tip): ₹" + totalAmount.toFixed(2));
+      console.log("=================================");
+    }
+  </script>
+  <h1>Mini Project 4</h1>
+   <h2>📝 Basic To-Do List (Console Version)</h2>
+  <button onclick="startTodo()">Start To-Do List</button>
+
+  <script>
+    // Array to store tasks
+    let tasks = [];
+
+    // Function to add a task
+    function addTask(taskName) {
+      tasks.push(taskName);
+      console.log(`Task "${taskName}" added.`);
+    }
+
+    // Function to view all tasks
+    function viewTasks() {
+      console.log("===== TO-DO LIST =====");
+      if (tasks.length === 0) {
+        console.log("No tasks available.");
+      } else {
+        tasks.forEach((task, index) => {
+          console.log(`${index + 1}. ${task}`);
+        });
+      }
+      console.log("======================");
+    }
+
+    // Function to delete a task by index
+    function deleteTask(index) {
+      if (index >= 1 && index <= tasks.length) {
+        let removed = tasks.splice(index - 1, 1);
+        console.log(`Task "${removed}" removed.`);
+      } else {
+        console.log("Invalid index! Please try again.");
+      }
+        }
+
+    // Main function to interact with user
+    function startTodo() {
+      while (true) {
+        let action = prompt(
+          "Choose an action:\n1. Add Task\n2. View Tasks\n3. Delete Task\nType 'exit' to quit."
+        );
+
+        if (action === null || action.toLowerCase() === "exit") {
+          console.log("Exiting To-Do List. Goodbye!");
+          break;
+        }
+
+        if (action === "1") {
+          let taskName = prompt("Enter task name:");
+          if (taskName) {
+            addTask(taskName);
+          } else {
+            console.log("Invalid task name!");
+          }
+        } else if (action === "2") {
+          viewTasks();
+        } else if (action === "3") {
+          let index = Number(prompt("Enter task number to delete:"));
+          deleteTask(index);
+        } else {
+          console.log("Invalid choice! Please select 1, 2, 3, or 'exit'.");
+        }
+      }
+    }
+  </script>
+  <h1>Mini Project 5</h1>
+   <h2>💵 Bill Splitting Calculator</h2>
+  <button onclick="splitBill()">Split Bill</button>
+
+  <script>
+    function splitBill() {
+      // 1. Input: Total bill and number of people
+      let bill = Number(prompt("Enter total bill amount:"));
+      let people = Number(prompt("Enter number of people:"));
+
+      // Validate input
+      if (isNaN(bill) || bill <= 0 || isNaN(people) || people <= 0) {
+        console.log("Invalid input! Please enter positive numbers.");
+        return;
+      }
+
+      // 2. Calculation: Each person’s share
+      let share = bill / people;
+
+      // 3. Output: Display results in console
+      console.log("===== BILL SPLITTING REPORT =====");
+      console.log("Total Bill: ₹" + bill.toFixed(2));
+      console.log("Number of People: " + people);
+      console.log("Each Person’s Share: ₹" + share.toFixed(2));
+      console.log("=================================");
+    }
+    </script>
+    <h1>Mini Project 6</h1>
+     <h2>🛒 Shopping Cart System</h2>
+  <button onclick="startCart()">Start Shopping</button>
+
+  <script>
+    function startCart() {
+      let cart = []; // Array to store items
+      let total = 0;
+
+      while (true) {
+        // Ask user for action
+        let action = prompt(
+          "Choose an action:\n1. Add item\n2. View cart\n3. Calculate total\nType 'exit' to stop."
+        );
+
+        if (action === null || action.toLowerCase() === "exit") {
+          console.log("Thank you for shopping! Final total: ₹" + total.toFixed(2));
+          break;
+        }
+
+        if (action === "1") {
+          // Add item
+          let name = prompt("Enter item name:");
+          let price = Number(prompt("Enter item price:"));
+          if (!isNaN(price) && price > 0) {
+            cart.push({ name: name, price: price });
+            console.log(name + " added to cart for ₹" + price.toFixed(2));
+          } else {
+            console.log("Invalid price!");
+          }
+        } else if (action === "2") {
+          // View cart
+          console.log("===== CART ITEMS =====");
+          if (cart.length === 0) {
+               console.log("Cart is empty.");
+          } else {
+            cart.forEach((item, index) => {
+              console.log(index + 1 + ". " + item.name + " - ₹" + item.price.toFixed(2));
+            });
+          }
+          console.log("======================");
+        } else if (action === "3") {
+          // Calculate total
+          total = 0;
+          cart.forEach(item => {
+            total += item.price;
+          });
+          console.log("Total Price: ₹" + total.toFixed(2));
+        } else {
+          console.log("Invalid action! Please choose 1, 2, 3, or 'exit'.");
+        }
+      }
+    }
+  </script>
+  <br><hr><br>
+  <h1>DAY 6</h1>
+  <h1>Mini Project 1</h1>
+   <h2>🎬 Movie Booking System</h2>
+  <button onclick="bookMovie()">Book a Movie</button>
+
+  <script>
+    function bookMovie() {
+      // 1. Movie List Storage
+      let movies = ["Avatar", "Inception", "Titanic", "Interstellar", "The Dark Knight"];
+
+      // 2. User Input: Accept movie name
+      let userMovie = prompt("Enter the movie name you want to book:");
+
+      // 3. Check Availability
+      if (movies.includes(userMovie)) {
+        // 4. Booking Confirmation
+        console.log("Ticket booked for " + userMovie + " ✅");
+      } else {
+        console.log("Movie not available ❌");
+      }
+    }
+  </script>
+  <h1>Mini Project 2</h1>
+   <h2>📦 Product Inventory System</h2>
+  <button onclick="manageInventory()">Start Inventory Management</button>
+
+  <script>
+    // 1. Inventory Storage: Array of objects
+    let inventory = [
+      { name: "Laptop", quantity: 10 },
+      { name: "Phone", quantity: 20 },
+      { name: "Headphones", quantity: 15 }
+    ];
+
+    // Function to display inventory
+    function displayInventory() {
+      console.log("===== INVENTORY =====");
+      if (inventory.length === 0) {
+        console.log("Inventory is empty.");
+      } else {
+        inventory.forEach((item, index) => {
+          console.log(`${index + 1}. ${item.name} - Quantity: ${item.quantity}`);
+        });
+      }
+      console.log("=====================");
+    }
+
+    // 2. Add Product Function
+    function addProduct(name, quantity) {
+      inventory.push({ name: name, quantity: quantity });
+      console.log(`Product "${name}" added with quantity ${quantity}.`);
+      displayInventory();
+    }
+
+    // 3. Remove Product Function
+    function removeProduct(name) {
+         let index = inventory.findIndex(item => item.name.toLowerCase() === name.toLowerCase());
+      if (index !== -1) {
+        let removed = inventory.splice(index, 1);
+        console.log(`Product "${removed[0].name}" removed from inventory.`);
+      } else {
+        console.log(`Product "${name}" not found in inventory.`);
+      }
+      displayInventory();
+    }
+
+    // Main function to interact with user
+    function manageInventory() {
+      while (true) {
+        let action = prompt(
+          "Choose an action:\n1. Add Product\n2. Remove Product\n3. View Inventory\nType 'exit' to quit."
+        );
+
+        if (action === null || action.toLowerCase() === "exit") {
+          console.log("Exiting Inventory Management. Goodbye!");
+          break;
+        }
+
+        if (action === "1") {
+          let name = prompt("Enter product name:");
+          let quantity = Number(prompt("Enter product quantity:"));
+          if (name && !isNaN(quantity) && quantity > 0) {
+            addProduct(name, quantity);
+          } else {
+            console.log("Invalid input! Please try again.");
+          }
+        } else if (action === "2") {
+          let name = prompt("Enter product name to remove:");
+          if (name) {
+            removeProduct(name);
+          } else {
+            console.log("Invalid input!");
+             }
+        } else if (action === "3") {
+          displayInventory();
+        } else {
+          console.log("Invalid choice! Please select 1, 2, 3, or 'exit'.");
+        }
+      }
+    }
+  </script>
+  <h1>Mini Project 3</h1>
+  <h2>📚 Library Book Tracker</h2>
+  <button onclick="startLibrary()">Start Library System</button>
+
+  <script>
+    // 1. Store book info in an array of objects
+    let library = [
+      { title: "The Great Gatsby", author: "F. Scott Fitzgerald", isBorrowed: false },
+      { title: "1984", author: "George Orwell", isBorrowed: false },
+      { title: "To Kill a Mockingbird", author: "Harper Lee", isBorrowed: false },
+      { title: "Moby Dick", author: "Herman Melville", isBorrowed: false }
+    ];
+
+    // Function to display borrowed books
+    function showBorrowedBooks() {
+      console.log("===== BORROWED BOOKS =====");
+      let borrowed = library.filter(book => book.isBorrowed);
+      if (borrowed.length === 0) {
+        console.log("No books are currently borrowed.");
+      } else {
+        borrowed.forEach(book => {
+          console.log(`${book.title} by ${book.author}`);
+        });
+      }
+      console.log("==========================");
+    }
+
+    // Function to borrow a book
+    function borrowBook(title) {
+      let book = library.find(b => b.title.toLowerCase() === title.toLowerCase());
+      if (book) {
+        if (!book.isBorrowed) {
+          book.isBorrowed = true;
+          console.log(`You borrowed "${book.title}".`);
+           } else {
+          console.log(`"${book.title}" is already borrowed.`);
+        }
+      } else {
+        console.log(`Book "${title}" not found in library.`);
+      }
+    }
+
+    // Function to return a book
+    function returnBook(title) {
+      let book = library.find(b => b.title.toLowerCase() === title.toLowerCase());
+      if (book) {
+        if (book.isBorrowed) {
+          book.isBorrowed = false;
+          console.log(`You returned "${book.title}".`);
+        } else {
+          console.log(`"${book.title}" was not borrowed.`);
+        }
+      } else {
+        console.log(`Book "${title}" not found in library.`);
+      }
+    }
+
+    // Main function to interact with user
+    function startLibrary() {
+         while (true) {
+        let action = prompt(
+          "Choose an action:\n1. Borrow Book\n2. Return Book\n3. Show Borrowed Books\nType 'exit' to quit."
+        );
+
+        if (action === null || action.toLowerCase() === "exit") {
+          console.log("Exiting Library System. Goodbye!");
+          break;
+        }
+
+        if (action === "1") {
+          let title = prompt("Enter book title to borrow:");
+          if (title) borrowBook(title);
+        } else if (action === "2") {
+          let title = prompt("Enter book title to return:");
+          if (title) returnBook(title);
+        } else if (action === "3") {
+          showBorrowedBooks();
+        } else {
+          console.log("Invalid choice! Please select 1, 2, 3, or 'exit'.");
+        }
+      }
+    }
+  </script>
+  <h1>Mini project 4</h1>
+   <h2>👩‍💼 Employee Management System</h2>
+  <button onclick="startEMS()">Start Employee Management</button>
+
+  <script>
+    // 1. Store employees as objects in an array
+    let employees = [
+      { name: "Alice", role: "Developer", salary: 60000 },
+      { name: "Bob", role: "Designer", salary: 50000 },
+      { name: "Charlie", role: "Manager", salary: 80000 }
+    ];
+
+    // Function to display employees
+    function displayEmployees() {
+      console.log("===== EMPLOYEE LIST =====");
+      if (employees.length === 0) {
+        console.log("No employees in the system.");
+      } else {
+        employees.forEach((emp, index) => {
+          console.log(`${index + 1}. ${emp.name} - ${emp.role} - ₹${emp.salary}`);
+        });
+      }
+      console.log("=========================");
+    }
+
+    // 2. Add a new employee
+    function addEmployee(name, role, salary) {
+      employees.push({ name: name, role: role, salary: salary });
+      console.log(`Employee "${name}" added successfully.`);
+      displayEmployees();
+       }
+
+    // 3. Remove an employee by name
+    function removeEmployee(name) {
+      let index = employees.findIndex(emp => emp.name.toLowerCase() === name.toLowerCase());
+      if (index !== -1) {
+        let removed = employees.splice(index, 1);
+        console.log(`Employee "${removed[0].name}" removed successfully.`);
+      } else {
+        console.log(`Employee "${name}" not found.`);
+      }
+      displayEmployees();
+    }
+
+    // 4. Calculate average salary
+    function calculateAverageSalary() {
+      if (employees.length === 0) {
+        console.log("No employees to calculate average salary.");
+        return;
+      }
+      let total = employees.reduce((sum, emp) => sum + emp.salary, 0);
+      let avg = total / employees.length;
+      console.log(`Average Salary: ₹${avg.toFixed(2)}`);
+    }
+
+    // 5. List all roles (no duplicates)
+    function listRoles() {
+      let roles = [...new Set(employees.map(emp => emp.role))];
+      console.log("===== ROLES IN COMPANY =====");
+      roles.forEach(role => console.log(role));
+      console.log("============================");
+    }
+
+    // Main interactive function
+    function startEMS() {
+         while (true) {
+        let action = prompt(
+          "Choose an action:\n1. Add Employee\n2. Remove Employee\n3. View Employees\n4. Calculate Average Salary\n5. List Roles\nType 'exit' to quit."
+        );
+
+        if (action === null || action.toLowerCase() === "exit") {
+          console.log("Exiting Employee Management System. Goodbye!");
+          break;
+        }
+
+        if (action === "1") {
+          let name = prompt("Enter employee name:");
+          let role = prompt("Enter employee role:");
+          let salary = Number(prompt("Enter employee salary:"));
+          if (name && role && !isNaN(salary) && salary > 0) {
+            addEmployee(name, role, salary);
+          } else {
+            console.log("Invalid input! Please try again.");
+          }
+        } else if (action === "2") {
+          let name = prompt("Enter employee name to remove:");
+          if (name) removeEmployee(name);
+        } else if (action === "3") {
+          displayEmployees();
+        } else if (action === "4") {
+          calculateAverageSalary();
+        } else if (action === "5") {
+          listRoles();
+        } else {
+          console.log("Invalid choice! Please select 1–5 or 'exit'.");
+        }
+      }
+    }
+  </script>
+  <h1>Mini Project 5</h1>
+   <h2>📦 Product Inventory System</h2>
+  <button onclick="startInventory()">Manage Inventory</button>
+
+  <script>
+    // 1. Inventory Storage: Array of objects
+    let inventory = [
+      { name: "Laptop", quantity: 10 },
+      { name: "Phone", quantity: 20 },
+      { name: "Headphones", quantity: 15 }
+    ];
+
+    // Function to display inventory
+    function displayInventory() {
+      console.log("===== INVENTORY =====");
+      if (inventory.length === 0) {
+        console.log("Inventory is empty.");
+      } else {
+        inventory.forEach((item, index) => {
+          console.log(`${index + 1}. ${item.name} - Quantity: ${item.quantity}`);
+        });
+      }
+      console.log("=====================");
+    }
+
+    // 2. Add Product Function
+    function addProduct(name, quantity) {
+      inventory.push({ name: name, quantity: quantity });
+      console.log(`Product "${name}" added with quantity ${quantity}.`);
+      displayInventory();
+    }
+
+    // 3. Remove Product Function
+    function removeProduct(name) {
+      let index = inventory.findIndex(item => item.name.toLowerCase() === name.toLowerCase());
+      if (index !== -1) {
+        let removed = inventory.splice(index, 1);
+        console.log(`Product "${removed[0].name}" removed from inventory.`);
+      } else {
+        console.log(`Product "${name}" not found in inventory.`);
+      }
+      displayInventory();
+    }
+
+    // Main function to interact with user
+    function startInventory() {
+      while (true) {
+        let action = prompt(
+          "Choose an action:\n1. Add Product\n2. Remove Product\n3. View Inventory\nType 'exit' to quit."
+        );
+
+        if (action === null || action.toLowerCase() === "exit") {
+          console.log("Exiting Inventory Management. Goodbye!");
+          break;
+        }
+
+        if (action === "1") {
+          let name = prompt("Enter product name:");
+          let quantity = Number(prompt("Enter product quantity:"));
+          if (name && !isNaN(quantity) && quantity > 0) {
+            addProduct(name, quantity);
+          } else {
+            console.log("Invalid input! Please try again.");
+          }
+        } else if (action === "2") {
+          let name = prompt("Enter product name to remove:");
+          if (name) {
+            removeProduct(name);
+          } else {
+            console.log("Invalid input!");
+          }
+        } else if (action === "3") {
+            displayInventory();
+        } else {
+          console.log("Invalid choice! Please select 1, 2, 3, or 'exit'.");
+        }
+      }
+    }
+  </script>
+  <h1>Mini Project 6</h1>
+   <h2>🎓 Student Record Management System</h2>
+  <button onclick="manageStudents()">Show Student Records</button>
+
+  <script>
+    function manageStudents() {
+      // 1. Student Data Storage: Array of objects
+      let students = [
+        { name: "Alice", age: 20, marks: 85 },
+        { name: "Bob", age: 22, marks: 78 },
+        { name: "Charlie", age: 19, marks: 92 },
+        { name: "David", age: 21, marks: 67 }
+      ];
+
+      // 2. Looping Through Students: Display details
+      console.log("===== STUDENT RECORDS =====");
+      let totalMarks = 0;
+      for (let i = 0; i < students.length; i++) {
+        console.log(
+          `${i + 1}. Name: ${students[i].name}, Age: ${students[i].age}, Marks: ${students[i].marks}`
+        );
+        totalMarks += students[i].marks;
+      }
+
+      // 3. Calculate Average Marks
+      let averageMarks = totalMarks / students.length;
+
+      // 4. Display Output: Class average
+      console.log("============================");
+      console.log("Class Average Marks: " + averageMarks.toFixed(2));
+      console.log("============================");
+    }
+  </script>
+  <br><hr><br>
+  <h1> DAY 7</h1>
+  <h1>Mini Project 1</h1>
+    <h2>👩‍💼 Employee Management System</h2>
+  <button onclick="addEmployee()">Add Employee</button>
+  <button onclick="increaseSalary()">Increase Salary</button>
+  <div id="employeeTable"></div>
+
+  <script>
+    // Constructor function for Employee
+    function Employee(name, position, salary) {
+      this.name = name;
+      this.position = position;
+      this.salary = salary;
+
+      // Method to increase salary dynamically
+      this.increaseSalary = function(amount) {
+        this.salary += amount;
+      };
+    }
+
+    // Array to store employees
+    let employees = [
+      new Employee("Alice", "Developer", 60000),
+      new Employee("Bob", "Designer", 50000),
+      new Employee("Charlie", "Manager", 80000)
+    ];
+
+    // Function to display employees in a table
+    function displayEmployees() {
+      let html = "<table><tr><th>Name</th><th>Position</th><th>Salary</th></tr>";
+      employees.forEach(emp => {
+        html += `<tr><td>${emp.name}</td><td>${emp.position}</td><td>₹${emp.salary}</td></tr>`;
+      });
+      html += "</table>";
+      document.getElementById("employeeTable").innerHTML = html;
+    }
+    // Function to add a new employee
+    function addEmployee() {
+      let name = prompt("Enter employee name:");
+      let position = prompt("Enter employee position:");
+      let salary = Number(prompt("Enter employee salary:"));
+      if (name && position && !isNaN(salary) && salary > 0) {
+        employees.push(new Employee(name, position, salary));
+        alert("Employee added successfully!");
+        displayEmployees();
+      } else {
+        alert("Invalid input! Please try again.");
+      }
+    }
+
+    // Function to increase salary of an employee
+    function increaseSalary() {
+      let name = prompt("Enter employee name to increase salary:");
+      let amount = Number(prompt("Enter amount to increase:"));
+      let emp = employees.find(e => e.name.toLowerCase() === name.toLowerCase());
+      if (emp && !isNaN(amount) && amount > 0) {
+        emp.increaseSalary(amount);
+        alert(`Salary of ${emp.name} increased by ₹${amount}`);
+        displayEmployees();
+      } else {
+        alert("Invalid input or employee not found!");
+      }
+    }
+
+    // Initial display
+    displayEmployees();
+</script>
+  <h1>Mini Project 2</h1>
+   <h2>📚 Library Management System</h2>
+  <button onclick="addBook()">Add Book</button>
+  <button onclick="searchBook()">Search Book</button>
+  <div id="bookTable"></div>
+
+  <script>
+    // 1. Book Constructor
+    function Book(title, author, year) {
+      this.title = title;
+      this.author = author;
+      this.year = year;
+    }
+
+    // 2. Array to store books
+    let library = [
+      new Book("The Great Gatsby", "F. Scott Fitzgerald", 1925),
+      new Book("1984", "George Orwell", 1949),
+      new Book("To Kill a Mockingbird", "Harper Lee", 1960)
+    ];
+
+    // Function to display books in a table
+    function displayBooks(books = library) {
+      let html = "<table><tr><th>Title</th><th>Author</th><th>Year</th></tr>";
+      if (books.length === 0) {
+        html += "<tr><td colspan='3'>No books found</td></tr>";
+      } else {
+        books.forEach(book => {
+          html += `<tr><td>${book.title}</td><td>${book.author}</td><td>${book.year}</td></tr>`;
+        });
+      }
+      html += "</table>";
+      document.getElementById("bookTable").innerHTML = html;
+    }
+
+    // 3. Add Book Function
+    function addBook() {
+      let title = prompt("Enter book title:");
+      let author = prompt("Enter book author:");
+      let year = Number(prompt("Enter year of publication:"));
+      if (title && author && !isNaN(year) && year > 0) {
+        library.push(new Book(title, author, year));
+        alert("Book added successfully!");
+        displayBooks();
+      } else {
+        alert("Invalid input! Please try again.");
+      }
+    }
+
+    // 4. Search Book Function
+    function searchBook() {
+      let searchTitle = prompt("Enter book title to search:");
+      if (searchTitle) {
+        let results = library.filter(
+          book => book.title.toLowerCase().includes(searchTitle.toLowerCase())
+        );
+        displayBooks(results);
+      } else {
+        alert("Please enter a valid title.");
+      }
+    }
+
+    // Initial display
+    displayBooks();
+  </script>
+  <h1>Mini Project 3</h1>
+   <h2>🎓 Student Record Manager</h2>
+  <button onclick="showStudents()">Show Student Records</button>
+  <div id="studentTable"></div>
+
+  <script>
+    // 1. Student Constructor
+    function Student(name, rollNumber, marks) {
+      this.name = name;
+      this.rollNumber = rollNumber;
+      this.marks = marks;
+    }
+
+    // 2. Add method using prototype to calculate grade
+    Student.prototype.calculateGrade = function() {
+      if (this.marks >= 90) return "A";
+      else if (this.marks >= 75) return "B";
+      else if (this.marks >= 50) return "C";
+      else return "F";
+    };
+
+    // 3. Store multiple students in an array
+    let students = [
+      new Student("Alice", 101, 95),
+      new Student("Bob", 102, 82),
+      new Student("Charlie", 103, 68),
+      new Student("David", 104, 45)
+    ];
+
+    // 4. Display all students with grades
+    function showStudents() {
+      let html = "<table><tr><th>Name</th><th>Roll Number</th><th>Marks</th><th>Grade</th></tr>";
+      students.forEach(student => {
+        html += `<tr>
+                  <td>${student.name}</td>
+                  <td>${student.rollNumber}</td>
+                  <td>${student.marks}</td>
+                    <td>${student.calculateGrade()}</td>
+                 </tr>`;
+      });
+      html += "</table>";
+      document.getElementById("studentTable").innerHTML = html;
+    }
+  </script>
+  <h1>Mini Project 4</h1>
+   <h2>💰 Budget Manager</h2>
+
+  <div>
+    <input type="text" id="desc" placeholder="Description">
+    <input type="number" id="amount" placeholder="Amount">
+    <select id="type">
+      <option value="income">Income</option>
+      <option value="expense">Expense</option>
+    </select>
+    <button id="addBtn">Add</button>
+  </div>
+
+  <div class="summary" id="output"></div>
+
+  <script type="module">
+    // ===== budget.js (Module simulated here) =====
+    function createBudgetManager() {
+      let incomes = [];
+      let expenses = [];
+
+      function addIncome(description, amount) {
+        incomes.push({ description, amount });
+      }
+
+      function addExpense(description, amount) {
+        expenses.push({ description, amount });
+      }
+
+      function getBalance() {
+        const totalIncome = incomes.reduce((sum, inc) => sum + inc.amount, 0);
+        const totalExpense = expenses.reduce((sum, exp) => sum + exp.amount, 0);
+        return {
+             totalIncome,
+          totalExpense,
+          balance: totalIncome - totalExpense,
+          incomes,
+          expenses
+        };
+      }
+
+      return { addIncome, addExpense, getBalance };
+    }
+
+    // ===== main.js (UI logic) =====
+    const budget = createBudgetManager();
+
+    const descInput = document.getElementById("desc");
+    const amountInput = document.getElementById("amount");
+    const typeSelect = document.getElementById("type");
+    const addBtn = document.getElementById("addBtn");
+    const outputDiv = document.getElementById("output");
+
+    function displayBudget() {
+      const result = budget.getBalance();
+      outputDiv.innerHTML = `
+        <h3>Budget Summary</h3>
+        <p>Total Income: ₹${result.totalIncome}</p>
+        <p>Total Expense: ₹${result.totalExpense}</p>
+        <p>Balance: ₹${result.balance}</p>
+      `;
+    }
+
+    addBtn.addEventListener("click", () => {
+      const desc = descInput.value.trim();
+      const amount = Number(amountInput.value);
+      const type = typeSelect.value;
+
+      if (!desc || isNaN(amount) || amount <= 0) {
+        alert("Please enter valid description and amount!");
+
+
+        return;
+      }
+
+      if (type === "income") {
+        budget.addIncome(desc, amount);
+      } else {
+        budget.addExpense(desc, amount);
+      }
+
+      descInput.value = "";
+      amountInput.value = "";
+      displayBudget();
+    });
+
+    // Initial display
+    displayBudget();
+  </script>
+  <h1>Mini Project 5</h1>
+   <h2>🛒 Shopping Cart System</h2>
+
+  <div>
+    <input type="text" id="itemName" placeholder="Item Name">
+    <input type="number" id="itemPrice" placeholder="Item Price">
+    <button onclick="addItem()">Add Item</button>
+    <button onclick="removeItem()">Remove Item</button>
+  </div>
+
+  <div id="cartTable"></div>
+  <h3 id="totalPrice">Total Price: ₹0</h3>
+
+  <script>
+    // Cart storage
+    let cart = [];
+
+    // Function to display cart
+    function displayCart() {
+      let html = "<table><tr><th>Item</th><th>Price</th></tr>";
+      if (cart.length === 0) {
+        html += "<tr><td colspan='2'>Cart is empty</td></tr>";
+      } else {
+        cart.forEach(item => {
+          html += `<tr><td>${item.name}</td><td>₹${item.price}</td></tr>`;
+        });
+      }
+      html += "</table>";
+      document.getElementById("cartTable").innerHTML = html;
+
+      // Update total
+      let total = cart.reduce((sum, item) => sum + item.price, 0);
+      document.getElementById("totalPrice").innerText = "Total Price: ₹" + total;
+    }
+
+    // Function to add item
+    function addItem() {
+     let name = document.getElementById("itemName").value.trim();
+      let price = Number(document.getElementById("itemPrice").value);
+      if (name && !isNaN(price) && price > 0) {
+        cart.push({ name, price });
+        displayCart();
+        document.getElementById("itemName").value = "";
+        document.getElementById("itemPrice").value = "";
+      } else {
+        alert("Please enter valid item name and price!");
+      }
+    }
+
+    // Function to remove item by name
+    function removeItem() {
+      let name = prompt("Enter item name to remove:");
+      let index = cart.findIndex(item => item.name.toLowerCase() === name.toLowerCase());
+      if (index !== -1) {
+        cart.splice(index, 1);
+        alert(`Item "${name}" removed from cart.`);
+        displayCart();
+      } else {
+        alert(`Item "${name}" not found in cart.`);
+      }
+    }
+
+    // Initial display
+    displayCart();
+  </script>
+  <h1>Mini Project 6</h1>
+   <h2>🏦 Bank Account Management</h2>
+
+  <div>
+    <input type="text" id="accNumber" placeholder="Account Number">
+    <input type="number" id="initialBalance" placeholder="Initial Balance">
+    <button onclick="createAccount()">Create Account</button>
+  </div>
+
+  <div>
+    <input type="number" id="amount" placeholder="Amount">
+    <button onclick="deposit()">Deposit</button>
+    <button onclick="withdraw()">Withdraw</button>
+    <button onclick="checkBalance()">Check Balance</button>
+  </div>
+
+  <div class="account" id="accountInfo"></div>
+
+  <script>
+    // Constructor function for BankAccount
+    function BankAccount(accountNumber, balance) {
+      this.accountNumber = accountNumber;
+      this.balance = balance;
+
+      // Deposit method
+      this.deposit = function(amount) {
+        if (amount > 0) {
+          this.balance += amount;
+          return `Deposited ₹${amount}. New Balance: ₹${this.balance}`;
+        } else {
+          return "Invalid deposit amount!";
+        }
+      };
+
+      // Withdraw method
+      this.withdraw = function(amount) {
+        if (amount > 0) {
+          if (amount <= this.balance) {
+            this.balance -= amount;
+             return `Withdrew ₹${amount}. New Balance: ₹${this.balance}`;
+          } else {
+            return "Insufficient balance!";
+          }
+        } else {
+          return "Invalid withdrawal amount!";
+        }
+      };
+
+      // Check balance method
+      this.getBalance = function() {
+        return `Account ${this.accountNumber} Balance: ₹${this.balance}`;
+      };
+    }
+
+    // Global account variable
+    let account = null;
+
+    // Create account
+    function createAccount() {
+      let accNum = document.getElementById("accNumber").value.trim();
+      let initBal = Number(document.getElementById("initialBalance").value);
+      if (accNum && !isNaN(initBal) && initBal >= 0) {
+        account = new BankAccount(accNum, initBal);
+        document.getElementById("accountInfo").innerText = 
+          `Account ${accNum} created with balance ₹${initBal}`;
+      } else {
+        alert("Please enter valid account number and balance!");
+      }
+    }
+
+    // Deposit
+    function deposit() {
+      if (!account) { alert("Please create an account first!"); return; }
+      let amt = Number(document.getElementById("amount").value);
+      alert(account.deposit(amt));
+      checkBalance();
+    }
+    // Withdraw
+    function withdraw() {
+      if (!account) { alert("Please create an account first!"); return; }
+      let amt = Number(document.getElementById("amount").value);
+      alert(account.withdraw(amt));
+      checkBalance();
+    }
+
+    // Check balance
+    function checkBalance() {
+      if (!account) { alert("Please create an account first!"); return; }
+      document.getElementById("accountInfo").innerText = account.getBalance();
+    }
+  </script>
+  <br><hr><br>
+  <h1>DAY 8</h1>
+  <h1>Mini Project 1</h1>
+   <h2>👤 Username Generator</h2>
+
+  <div>
+    <input type="text" id="firstName" placeholder="Enter First Name">
+    <input type="text" id="lastName" placeholder="Enter Last Name">
+    <button onclick="generateUsername()">Generate Username</button>
+  </div>
+
+  <div id="result"></div>
+
+  <script>
+    function generateUsername() {
+      let firstName = document.getElementById("firstName").value.trim();
+      let lastName = document.getElementById("lastName").value.trim();
+
+      if (firstName.length < 3 || lastName.length < 3) {
+        alert("Both first and last names must have at least 3 letters!");
+        return;
+      }
+
+      // Take first 3 letters of first and last name
+      let firstPart = firstName.substring(0, 3).toLowerCase();
+      let lastPart = lastName.substring(0, 3).toLowerCase();
+
+      // Generate random number between 100 and 999
+      let randomNum = Math.floor(Math.random() * 900) + 100;
+
+      // Combine to form username
+      let username = firstPart + lastPart + randomNum;
+
+      // Display result
+      document.getElementById("result").innerText = "Generated Username: " + username;
+    }
+</script>
+<h1>Mini Project 2</h1>
+ <h2>🔍 Palindrome Checker</h2>
+
+  <div>
+    <input type="text" id="inputText" placeholder="Enter word or sentence">
+    <button onclick="checkPalindrome()">Check</button>
+  </div>
+
+  <div id="result"></div>
+
+  <script>
+    function checkPalindrome() {
+      let text = document.getElementById("inputText").value;
+
+      if (!text) {
+        alert("Please enter a word or sentence!");
+        return;
+      }
+
+      // 1. Remove spaces and special characters
+      let cleaned = text.replace(/[^A-Za-z0-9]/g, "").toLowerCase();
+
+      // 2. Reverse the cleaned string
+      let reversed = cleaned.split("").reverse().join("");
+
+      // 3. Check palindrome
+      if (cleaned === reversed) {
+        document.getElementById("result").innerText = `"${text}" ➝ Palindrome ✅`;
+      } else {
+        document.getElementById("result").innerText = `"${text}" ➝ Not a Palindrome ❌`;
+      }
+    }
+  </script>
+  <h1>Mini Proect 3</h1>
+   <h2>🔄 Text Reverser</h2>
+
+  <div>
+    <input type="text" id="inputText" placeholder="Enter text to reverse">
+    <button onclick="reverseText()">Reverse</button>
+  </div>
+
+  <div id="result"></div>
+
+  <script>
+    function reverseText() {
+      let text = document.getElementById("inputText").value;
+
+      if (!text) {
+        alert("Please enter some text!");
+        return;
+      }
+
+      // Reverse the string
+      let reversed = text.split("").reverse().join("");
+
+      // Display result
+      document.getElementById("result").innerText = 
+        `Reversed Text: ${reversed}`;
+    }
+  </script>
+  <h1>Mini Project 4</h1>
+   <h2>📝 Word Counter</h2>
+
+  <div>
+    <input type="text" id="sentence" placeholder="Enter a sentence" size="50">
+    <button onclick="countWords()">Count Words</button>
+  </div>
+
+  <div id="result"></div>
+
+  <script>
+    function countWords() {
+      let sentence = document.getElementById("sentence").value.trim();
+
+      if (!sentence) {
+        alert("Please enter a sentence!");
+        return;
+      }
+
+      // Split by spaces and filter out empty strings
+      let words = sentence.split(" ").filter(word => word.length > 0);
+
+      // Count words
+      let wordCount = words.length;
+
+      // Display result
+      document.getElementById("result").innerText = 
+        `Word Count: ${wordCount}`;
+    }
+  </script>
+  <h1>Mini Project 5</h1>
+   <h2>📧 Email Formatter & Validator</h2>
+
+  <div>
+    <input type="text" id="emailInput" placeholder="Enter your email" size="40">
+    <button onclick="validateEmail()">Validate</button>
+  </div>
+
+  <div id="result"></div>
+
+  <script>
+    function validateEmail() {
+      let email = document.getElementById("emailInput").value.trim();
+
+      if (!email) {
+        alert("Please enter an email!");
+        return;
+      }
+
+      // Regex for email validation
+      let regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (regex.test(email)) {
+        // Extract username and domain
+        let parts = email.split("@");
+        let username = parts[0];
+        let domain = parts[1];
+
+        document.getElementById("result").innerHTML = `
+          ✅ Valid Email<br>
+          <strong>Username:</strong> ${username}<br>
+          <strong>Domain:</strong> ${domain}
+        `;
+      } else {
+        document.getElementById("result").innerHTML = 
+          `<span class="error">❌ Invalid Email Format</span>`;
+      }
+    }
+  </script>
+  <h1>Mini Project 6</h1>
+  <h2>🔤 Sentence Transformer</h2>
+
+  <div>
+    <input type="text" id="sentence" placeholder="Enter a sentence" size="60">
+    <button onclick="transformSentence()">Transform</button>
+  </div>
+
+  <div id="result"></div>
+
+  <script>
+    function transformSentence() {
+      let sentence = document.getElementById("sentence").value.trim();
+
+      if (!sentence) {
+        alert("Please enter a sentence!");
+        return;
+      }
+
+      // Split into words
+      let words = sentence.split(/\s+/);
+
+      // Capitalize each word
+      let capitalized = words.map(word => 
+        word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
+      ).join(" ");
+
+      // Word and character count
+      let wordCount = words.length;
+      let charCount = sentence.replace(/\s+/g, "").length;
+
+      // Kebab-case and snake_case
+      let kebabCase = words.map(w => w.toLowerCase()).join("-");
+      let snakeCase = words.map(w => w.toLowerCase()).join("_");
+
+      // Longest and shortest words
+      let longest = words.reduce((a, b) => a.length >= b.length ? a : b);
+      let shortest = words.reduce((a, b) => a.length <= b.length ? a : b);
+
+      // Display results
+      document.getElementById("result").innerHTML = `
+        <strong>Original:</strong> ${sentence}<br><br>
+        <strong>Capitalized:</strong> ${capitalized}<br>
+        <strong>Total Words:</strong> ${wordCount}<br>
+        <strong>Total Characters (no spaces):</strong> ${charCount}<br>
+        <strong>Kebab-case:</strong> ${kebabCase}<br>
+        <strong>Snake_case:</strong> ${snakeCase}<br>
+        <strong>Longest Word:</strong> ${longest}<br>
+        <strong>Shortest Word:</strong> ${shortest}
+      `;
+    }
+  </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+
+
+
+
+</body>
+</html>
